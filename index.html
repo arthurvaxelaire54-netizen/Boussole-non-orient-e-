@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10203a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Boussole 2027">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Boussole présidentielle 2027</title>
+<meta name="claude:search" content="Une boussole électorale immersive pour la présidentielle 2027 : vingt dilemmes de campagne présentés comme des bulletins dans un isoloir, chacun avec deux options défendables dans un ordre tiré au hasard, sur une échelle en cinq points. Le résultat révèle le profil politique sur un axe gauche-droite, une carte économie-société avec les douze partis, le taux d'accord avec chacun et les principaux désaccords.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10203a;--bg2:#0a1628;--paper:#f6f4ef;--ink:#121212;--mut:#6b6760;--line:#dcd8d0;--red:#d6332b;--blue:#2f5bd3;--sky:#c9d6ee;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#1b3460 0%,var(--bg) 45%,var(--bg2) 100%);color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+html{background:#0a1628;overscroll-behavior:none}body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes grow{from{width:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.flag{display:flex;width:26px;height:18px;border-radius:3px;overflow:hidden}.flag i{flex:1}
+.cnt{color:var(--sky);font-size:14px;font-variant-numeric:tabular-nums}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:10px 0 22px}
+.dots i{height:5px;border-radius:3px;background:rgba(255,255,255,.15);transition:background .3s}
+.dots i.d{background:var(--sky)}.dots i.c{background:#fff}
+</style>
+<div class="top"><div class="brand"><span class="flag"><i style="background:var(--blue)"></i><i style="background:#fff"></i><i style="background:var(--red)"></i></span>Boussole 2027</div><div class="cnt" id="cnt"></div></div>
+<div class="dots" id="dots"></div>
+<style>
+#stage{animation:up .45s ease both}
+.hero{padding:6vh 0 10px}
+.hero h1{font-size:clamp(40px,11vw,76px);line-height:.98;font-weight:900;letter-spacing:-.03em;margin:0 0 18px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:18px;color:var(--sky);max-width:30em;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.stats div{border-top:2px solid rgba(255,255,255,.25);padding-top:8px}.stats b{display:block;font-size:30px;font-weight:900;line-height:1.1}.stats span{color:var(--sky);font-size:14px}
+.go{background:var(--red);color:#fff;border:0;border-radius:999px;padding:16px 30px;font-weight:800;font-size:18px;min-height:52px;box-shadow:0 10px 30px rgba(214,51,43,.35)}
+.go:hover{filter:brightness(1.08)}
+.bal{background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 22px 22px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-.4deg)}
+.bal::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.ask{font-size:15px;color:var(--mut);font-weight:600;margin:14px 0 10px}
+.two{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px;font-size:clamp(17px,4.4vw,20px);font-weight:700;line-height:1.3}
+.op b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px;align-items:end}
+.st{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);padding:6px 2px;min-height:64px;border-radius:10px}
+.st .pip{display:block;border-radius:50%;border:2.5px solid var(--ink);background:transparent;transition:background .15s,transform .15s}
+.st small{font-size:11.5px;line-height:1.2;text-align:center;color:var(--mut)}
+.st:hover .pip,.st:focus-visible .pip{transform:scale(1.12)}.st:focus-visible{outline:2px solid var(--ink)}
+.st.on .pip{background:var(--red);border-color:var(--red)}.st.on small{color:var(--ink);font-weight:700}
+.stm{font-size:clamp(23px,5.6vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.015em;margin:14px 0 22px}
+.ans{display:grid;gap:8px}
+.a{position:relative;display:flex;align-items:center;gap:14px;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:52px;font-weight:600;transition:transform .12s,border-color .12s}
+.a:hover,.a:focus-visible{border-color:var(--ink);outline:none;transform:translateX(3px)}
+.a.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.pip{flex:none;border-radius:50%;background:currentColor;opacity:.85}
+.ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.imp{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.imp input{width:22px;height:22px;accent-color:var(--red)}
+.lk{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 4px}
+</style>
+<div id="stage"></div>
+<p class="note" id="note" style="font-size:13px;color:var(--sky);opacity:.8;margin-top:26px">Positions des partis estimées à partir de leurs programmes et déclarations connus en décembre 2026, à vérifier sur les programmes complets ; certaines candidatures ne sont pas officielles. Les étiquettes « extrême gauche » et « extrême droite » suivent l'usage courant des politologues et sont contestées par LFI et le RN. Outil de réflexion, pas une consigne de vote.</p>
+<style>
+.rv{font-size:14px;color:var(--sky);font-weight:700}
+.zn{font-size:clamp(44px,12vw,80px);font-weight:900;line-height:.95;letter-spacing:-.03em;margin:6px 0 22px}
+.ax{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#b3261e,#e0675f 25%,#cdd3de 50%,#6d8fe0 75%,#1f3f9e);margin:34px 0 8px}
+.ax .mk{position:absolute;top:-30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.ax .mk b{background:#fff;color:var(--ink);font-size:12px;padding:2px 8px;border-radius:999px}.ax .mk i{width:3px;height:30px;background:#fff;margin-top:2px}
+.axl{display:flex;justify-content:space-between;font-size:12px;color:var(--sky)}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
+.sub2 div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px}.sub2 span{font-size:13px;color:var(--sky)}.sub2 b{display:block;font-size:19px;font-weight:800}
+.panel{background:var(--paper);color:var(--ink);border-radius:8px;padding:20px 18px;margin-top:18px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.panel h2{font-size:22px;font-weight:900;letter-spacing:-.015em;margin:0 0 4px;line-height:1.15}.panel .h{color:var(--mut);font-size:14px;margin:0 0 14px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;margin:9px 0}
+.r b{font-size:15px}.r small{color:var(--mut);font-weight:400}.r em{font-style:normal;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.r .br{grid-column:1/-1;height:9px;background:#e7e3dc;border-radius:5px;overflow:hidden}.r .br i{display:block;height:100%;background:#9c978e;animation:grow 1s ease both}
+.r.w b,.r.w em{color:var(--red)}.r.w .br i{background:var(--red)}
+.dz{border-top:1px solid var(--line);padding:11px 0;font-weight:600}.dz small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+svg text{font-family:Archivo,sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:14px 24px;font-weight:700;min-height:52px}.toast{text-align:center;color:var(--sky);font-size:14px;min-height:20px;margin-top:10px}
+</style>
+</main>
+<script>{
+const P=[["LO","Lutte ouvrière","Nathalie Arthaud",5],["LFI","La France insoumise","Jean-Luc Mélenchon",12],["PCF","PCF","Fabien Roussel",23],["EELV","Les Écologistes","Marine Tondelier",29],["PP","Place publique","Raphaël Glucksmann",43],["REN","Renaissance","Gabriel Attal",54],["HOR","Horizons","Édouard Philippe",61],["LR","Les Républicains","Bruno Retailleau",73],["NE","Nouvelle Énergie","David Lisnard",77],["DLF","Debout la France","Nicolas Dupont-Aignan",81],["RN","Rassemblement national","Marine Le Pen",90],["REC","Reconquête","Éric Zemmour",96]];
+const S=[
+{a:"e",A:"Revenir sur le recul de l'âge de départ à la retraite",B:"Relever progressivement l'âge de départ à la retraite",p:[-2,-2,-2,-1.5,-1,0.5,1.5,1,2,-1,-1.5,0.5]},
+{a:"e",A:"Augmenter les salaires en relevant le Smic",B:"Augmenter le salaire net en baissant les cotisations",p:[-2,-2,-2,-1.5,-1,1,1.5,1.5,2,0.5,1,1.5]},
+{a:"e",A:"Mettre davantage à contribution les gros patrimoines",B:"Alléger la fiscalité du patrimoine et de l'investissement",p:[-2,-2,-2,-2,-1.5,0.5,1,1.5,2,0,-0.5,1.5]},
+{a:"e",A:"Préserver les dépenses publiques, quitte à réduire la dette plus lentement",B:"Réduire la dette en priorité, quitte à baisser certaines dépenses",p:[-2,-2,-2,-1,-0.5,1,2,2,2,0,0,1]},
+{a:"e",A:"Préserver le niveau des aides et des allocations",B:"Renforcer les contreparties pour encourager le retour à l'emploi",p:[-2,-2,-2,-1.5,-0.5,1.5,1.5,2,2,1,0.5,1.5]},
+{a:"e",A:"Réduire le temps de travail pour mieux le partager",B:"Permettre de travailler plus pour gagner plus",p:[-2,-2,-1.5,-1,-0.5,1,1.5,2,2,1,0.5,1.5]},
+{a:"e",A:"Plus de moyens publics pour l'hôpital et les soignants",B:"Mieux organiser le système de santé à budget maîtrisé",p:[-2,-2,-2,-1.5,-1.5,0.5,1,1,1.5,-1,-1,0.5]},
+{a:"e",A:"Plus de logements sociaux et un encadrement des loyers",B:"Faciliter la construction et l'investissement privé",p:[-2,-2,-2,-1.5,-1,0.5,1,1.5,2,0.5,0,1.5]},
+{a:"e",A:"Conditionner les aides aux entreprises à des engagements sur l'emploi",B:"Simplifier les règles et alléger les contraintes des entreprises",p:[-2,-2,-2,-1.5,-1,1,1.5,1.5,2,0.5,0.5,1.5]},
+{a:"e",A:"Maintenir des services publics de proximité, même coûteux",B:"Regrouper et numériser les services pour en réduire le coût",p:[-2,-2,-2,-1,-1,1,1,0.5,1.5,-1,-1.5,0]},
+{a:"e",A:"Accélérer la transition écologique, même si elle demande des efforts",B:"Avancer plus progressivement pour préserver le pouvoir d'achat",p:[0,-1.5,0,-2,-1.5,-0.5,0,1,1.5,2,2,2]},
+{a:0,A:"Miser surtout sur les énergies renouvelables",B:"Miser surtout sur le nucléaire",p:[0,-2,1.5,-2,0,1,1.5,2,2,2,2,2]},
+{a:"s",A:"Mieux accueillir et intégrer les personnes immigrées",B:"Mieux contrôler et réduire l'immigration",p:[-2,-2,-1,-2,-1,0.5,1,2,1.5,2,2,2]},
+{a:"s",A:"Lutter contre la délinquance d'abord par la prévention et l'éducation",B:"Lutter contre la délinquance d'abord par la sanction et la fermeté",p:[-2,-2,-1,-1.5,-0.5,0.5,1,2,1.5,2,2,2]},
+{a:"s",A:"Développer les peines alternatives à la prison",B:"Construire davantage de places de prison",p:[-2,-2,-1.5,-2,-1,0.5,1,2,1.5,2,2,2]},
+{a:"s",A:"À l'école, plus de mixité sociale et de moyens pour les élèves en difficulté",B:"À l'école, plus d'autorité, d'exigence et de savoirs fondamentaux",p:[-2,-2,-1.5,-1.5,-1,0.5,1,2,2,2,2,2]},
+{a:"s",A:"Ouvrir de nouveaux droits de société (fin de vie, PMA…)",B:"Rester prudent sur les évolutions de société",p:[-1,-2,-1.5,-2,-1.5,-1,-0.5,1.5,0.5,1.5,1,2]},
+{a:0,A:"Approfondir la construction européenne",B:"Redonner davantage de pouvoir aux États",p:[0,1,1,-2,-2,-2,-1.5,1,0.5,2,2,2]},
+{a:0,A:"Soutenir fortement l'Ukraine, quitte à augmenter l'effort militaire",B:"Limiter l'engagement et privilégier la négociation",p:[1.5,1,1,-2,-2,-2,-2,-1,-1.5,1.5,1,1.5]},
+{a:0,A:"Faire davantage appel aux référendums et aux citoyens",B:"Laisser décider les élus, pour plus de stabilité",p:[0,-2,-1,-1,0,1,1,-0.5,-0.5,-2,-2,-2]}];
+const T=["Retraites","Salaires","Fiscalité","Dette","Emploi","Travail","Santé","Logement","Entreprises","Services publics","Écologie","Énergie","Immigration","Sécurité","Justice","École","Société","Europe","International","Démocratie"];
+const K=[["Nettement l'option 1",-2],["Plutôt l'option 1",-1],["Entre les deux",0],["Plutôt l'option 2",1],["Nettement l'option 2",2]];
+const Z=["Extrême gauche","Gauche","Centre gauche","Centre droit","Droite","Extrême droite"];
+const st=document.getElementById('stage'),dots=document.getElementById('dots'),cnt=document.getElementById('cnt');
+// ordre des questions et côté des options tirés au hasard, pour ne pas suggérer de « bon » côté
+let i=-1,U=[],W=[],O=[],F=[];
+const zone=x=>x>=45&&x<=55?"Centre":Z[Math.min(5,Math.max(0,Math.floor(x/(100/6))))];
+const side=(q,v)=>Math.abs(v)<0.5?"entre les deux":(Math.abs(v)>=1.5?"nettement":"plutôt")+" « "+(v>0?S[q].B:S[q].A)+" »";
+function agree(k,ax){let t=0,n=0;S.forEach((s,j)=>{if(U[j]==null||(ax&&s.a!=ax))return;const w=W[j]?2:1;t+=w*(1-Math.abs(U[j]-s.p[k])/4);n+=w});return n?t/n:null}
+// position : moyenne des places des partis, pondérée par votre taux d'accord avec chacun (les plus proches pèsent beaucoup plus)
+function place(ax){const m=P.map((p,k)=>[agree(k,ax),p[3]]).filter(x=>x[0]!=null);if(!m.length)return null;let t=0,n=0;m.forEach(x=>{const w=x[0]**20;t+=w*x[1];n+=w});return t/n}
+function sc(get,ax){let t=0,n=0;S.forEach((s,j)=>{const v=get(j);if(v==null||!s.a||(ax&&s.a!=ax))return;t+=v;n++});return n?t/n:0}
+
+function swap(html){st.style.animation='none';st.offsetHeight;st.style.animation='';st.innerHTML=html;window.scrollTo({top:0,behavior:'smooth'})}
+function bar(){dots.innerHTML=S.map((s,j)=>`<i class="${j<i?'d':j==i?'c':''}"></i>`).join('');cnt.textContent=i>=0&&i<S.length?`${i+1} / ${S.length}`:''}
+function intro(){i=-1;U=[];W=[];O=S.map((s,j)=>j).sort(()=>Math.random()-.5);F=S.map(()=>Math.random()<.5);bar();swap(`<section class="hero"><h1>Votre place sur<br>l'échiquier <em>2027</em></h1><p>Vingt grands choix de société, chacun présenté en deux options raisonnables. Placez-vous entre les deux, et découvrez de quels partis vous êtes vraiment proche.</p><div class="stats"><div><b>20</b><span>dilemmes</span></div><div><b>12</b><span>partis</span></div><div><b>5 min</b><span>environ</span></div></div><button class="go" data-go>Entrer dans l'isoloir</button></section>`)}
+function show(){bar();if(i>=S.length)return res();const q=O[i],s=S[q],L=F[q]?s.B:s.A,Rt=F[q]?s.A:s.B,u=U[q],cur=u==null?null:(F[q]?-u:u);
+swap(`<div class="bal"><span class="tag">${T[q]}</span><div class="ask">Vous seriez plutôt pour…</div><div class="two"><div class="op"><b>1</b>${L}</div><div class="op"><b>2</b>${Rt}</div></div><div class="scale">${K.map(k=>`<button class="st${cur===k[1]?' on':''}" data-v="${k[1]}" aria-label="${k[0]}"><span class="pip" style="width:${12+Math.abs(k[1])*6}px;height:${12+Math.abs(k[1])*6}px"></span><small>${k[0].replace("l'option ","")}</small></button>`).join('')}</div><div class="ft"><label class="imp"><input type="checkbox" id="w" ${W[q]?'checked':''}> Important pour moi</label><span>${i?'<button class="lk" data-b>Retour</button>':''}<button class="lk" data-s>Sans avis</button></span></div></div>`)}
+function map(M){const w=Math.min(st.clientWidth-36,600),h=Math.round(w*.95),pd=34,X=v=>pd+(v+2.2)/4.4*(w-2*pd-30),Y=v=>h-pd-(v+2.2)/4.4*(h-2*pd);
+const pts=M.map(m=>({n:m.p[0],x:X(sc(j=>S[j].p[m.k],'e')),y:Y(sc(j=>S[j].p[m.k],'s'))}));
+const L=[];pts.sort((a,b)=>Math.abs(b.y-h/2)-Math.abs(a.y-h/2)).forEach(p=>{const dr=p.y>h/2?-1:1;p.lx=p.x+8;p.ly=p.y+4;let k=0;while(L.some(q=>Math.abs(q.ly-p.ly)<12&&Math.abs(q.lx-p.lx)<42)&&k<8){p.ly+=12*dr;p.lx+=4;k++}L.push(p)});
+const ux=X(sc(j=>U[j],'e')),uy=Y(sc(j=>U[j],'s'));
+return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Carte économie et société"><rect x="${pd}" y="${pd}" width="${w-2*pd}" height="${h-2*pd}" fill="#efece6" rx="6"/><line x1="${w/2}" y1="${pd}" x2="${w/2}" y2="${h-pd}" stroke="#cfcac1"/><line x1="${pd}" y1="${h/2}" x2="${w-pd}" y2="${h/2}" stroke="#cfcac1"/>
+<text x="${pd}" y="${h-8}" font-size="11" fill="#6b6760">← Économie à gauche</text><text x="${w-pd}" y="${h-8}" font-size="11" fill="#6b6760" text-anchor="end">à droite →</text><text x="${pd}" y="18" font-size="11" fill="#6b6760">↑ Société : ordre, frontières</text>
+${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#121212"/>${Math.abs(p.ly-p.y-4)>6?`<line x1="${p.x}" y1="${p.y}" x2="${p.lx-2}" y2="${p.ly-4}" stroke="#121212" stroke-width=".6"/>`:""}<text x="${p.lx}" y="${p.ly}" font-size="11" font-weight="700" fill="#121212">${p.n}</text>`).join('')}
+<circle cx="${ux}" cy="${uy}" r="13" fill="#d6332b" opacity=".2"/><circle cx="${ux}" cy="${uy}" r="7" fill="#d6332b"/><text x="${ux}" y="${uy-14}" font-size="12" font-weight="800" fill="#d6332b" text-anchor="middle">Vous</text></svg>`}
+function res(){cnt.textContent='Résultat';const done=U.filter(v=>v!=null).length;
+if(!done)return swap(`<section class="hero"><h1>Aucune réponse</h1><button class="go" data-r>Recommencer</button></section>`);
+const g=place(),e=place('e'),s=place('s'),f=x=>x==null?'—':zone(x);
+const M=P.map((p,k)=>{let d=[];S.forEach((x,j)=>{if(U[j]!=null)d.push([Math.abs(U[j]-x.p[k])*(W[j]?2:1),j])});return{p,k,v:Math.round(agree(k)*100),d:d.sort((a,b)=>b[0]-a[0])}}).sort((a,b)=>b.v-a.v);
+window.SHARE=`Ma Boussole 2027 : profil ${zone(g)}. Plus proche de moi : ${M[0].p[1]} (${M[0].v} %), puis ${M[1].p[1]} (${M[1].v} %).`;const top=M[0],dis=top.d.filter(x=>x[0]>=2).slice(0,3);
+swap(`<div class="rv">Votre profil · ${done} réponses</div><div class="zn">${zone(g)}</div>
+<div class="ax"><div class="mk" id="mk" style="left:50%"><b>Vous</b><i></i></div></div><div class="axl"><span>Extrême gauche</span><span>Centre</span><span>Extrême droite</span></div>
+<div class="sub2"><div><span>Économie</span><b>${f(e)}</b></div><div><span>Société, sécurité</span><b>${f(s)}</b></div></div>
+<div class="panel"><h2>Le plus proche de vous : ${top.p[1]}</h2><p class="h">Taux d'accord avec chaque parti, proposition par proposition.</p>${M.map(m=>`<div class="r${m.v==top.v?' w':''}"><b>${m.p[1]} <small>${m.p[2]}</small></b><em>${m.v} %</em><div class="br"><i style="width:${m.v}%"></i></div></div>`).join('')}</div>
+<div class="panel"><h2>Votre carte politique</h2><p class="h">Horizontal : économie. Vertical : société, sécurité, immigration.</p><div id="map"></div></div>
+${dis.length?`<div class="panel"><h2>Là où vous divergez de ${top.p[1]}</h2><p class="h">Vos plus grands écarts avec votre premier choix.</p>${dis.map(x=>`<div class="dz">${T[x[1]]}<small>Vous : ${side(x[1],U[x[1]])}</small><small>${top.p[0]} : ${side(x[1],S[x[1]].p[top.k])}</small></div>`).join('')}</div>`:''}
+<div class="acts"><button class="go" data-sh>Partager mon résultat</button><button class="ghost" data-r>Refaire le test</button></div><div class="toast" id="toast"></div>`);
+document.getElementById('map').innerHTML=map(M);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('mk').style.left=g+'%'}))}
+st.addEventListener('change',e=>{if(e.target.id=='w')W[O[i]]=e.target.checked});
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.sh!==undefined){const txt=window.SHARE+' Faites le test : '+location.href,t=document.getElementById('toast');if(navigator.share)navigator.share({title:'Boussole 2027',text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>t.textContent='Résultat copié, il ne reste qu\'à le coller.').catch(()=>t.textContent=txt);return}
+if(d.go!==undefined){i=0;return show()}
+if(d.r!==undefined)return intro();
+if(d.b!==undefined){i--;return show()}
+if(d.s!==undefined){U[O[i]]=null;i++;return show()}
+if(d.v!==undefined){const q=O[i];U[q]=F[q]?-d.v:+d.v;b.classList.add('on');setTimeout(()=>{i++;show()},200)}});
+intro();
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
